@@ -1,0 +1,21 @@
+# FrameScript — Python dependencies
+#
+# Install everything with:
+#   pip install -r requirements.txt
+#
+# For GPU (CUDA 12.x) inference add:
+#   pip install faster-whisper[gpu]
+#   (or) pip install ctranslate2 --index-url https://download.pytorch.org/whl/cu121
+
+# ---- Core transcription engine ----
+# faster-whisper uses CTranslate2 for efficient Whisper inference.
+# Supports CPU (int8) and CUDA (float16) without PyTorch.
+faster-whisper>=1.0.3
+
+# ---- Optional: GPU availability detection ----
+# Only required if using --device auto with CUDA detection.
+# Comment out if you are on a CPU-only machine.
+# torch>=2.1.0   # uncomment for CUDA device detection
+
+# ---- Standard library only — no extra dependencies needed for: ----
+#   argparse, json, logging, pathlib, subprocess, textwrap, dataclasses, typing
